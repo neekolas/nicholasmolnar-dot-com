@@ -5,7 +5,7 @@
 <title>{% block title %}{{ config.title }}{% endblock title %}</title>
 <meta name="description" content="{% if page is defined and page.description %}{{ page.description }}{% else %}{{ config.description }}{% endif %}">
 {% if page is defined and page.draft %}<meta name="robots" content="noindex">{% endif %}
-<style>{{ load_data(path="templates/style.css") | safe }}</style>
+<style>{{ load_data(path="templates/style.css") | safe }}{% if page is defined and 'class="tweet"' in page.content %}{{ load_data(path="templates/tweet.css") | safe }}{% endif %}</style>
 <header>{% block header %}<h1>{{ config.title }}</h1>{% endblock header %}</header>
 <main>
 <article>{% block content %}{% endblock content %}</article>

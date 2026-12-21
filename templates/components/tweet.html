@@ -1,0 +1,14 @@
+{#- A stored tweet. In Markdown: {{ <tweet id="..." /> }} or {{ <tweet url="..." /> }}. Fetch it first with npm run tweets. -#}
+{%- component tweet(id="", url="") -%}
+{%- if url %}{% set id = url | split(pat="/status/") | last | split(pat="?") | first | split(pat="/") | first %}{% endif -%}
+{%- set t = load_data(path="data/tweets/" ~ id ~ ".json") -%}
+{%- set parts = [t] %}{% if t.quote %}{% set parts = [t, t.quote] %}{% endif -%}
+<figure class="tweet"><blockquote cite="{{ t.url | escape }}">
+{%- for x in parts -%}
+{%- if not loop.first %}<blockquote cite="{{ x.url | escape }}"><p><small>{{ x.author.name | escape }} (@{{ x.author.handle | escape }}) · <a href="{{ x.url | escape }}"><time datetime="{{ x.created_at | date(format='%Y-%m-%d') }}">{{ x.created_at | date(format="%B %e, %Y") }}</time></a></small></p>{% endif -%}
+{%- if x.reply_to %}<p><small>Replying to <a href="https://x.com/{{ x.reply_to | escape }}">@{{ x.reply_to | escape }}</a></small></p>{% endif -%}
+{%- if x.lines %}<p>{% for line in x.lines %}{% if not loop.first %}<br>{% endif %}{% for r in line %}{% if r.href %}<a href="{{ r.href | escape }}">{{ r.text | escape }}</a>{% else %}{{ r.text | escape }}{% endif %}{% endfor %}{% endfor %}{% if x.truncated %} <a href="{{ x.url | escape }}">Read the full post</a>{% endif %}</p>{% endif -%}
+{%- for m in x.media %}{% if m.type == "photo" %}<img src="{{ m.src | escape }}" width="{{ m.width }}" height="{{ m.height }}" alt="{{ m.alt | escape }}" loading="lazy">{% else %}<a href="{{ x.url | escape }}"><img src="{{ m.src | escape }}" width="{{ m.width }}" height="{{ m.height }}" alt="Video. Watch it on X." loading="lazy"></a>{% endif %}{% endfor -%}
+{%- endfor -%}
+{%- if t.quote %}</blockquote>{% endif %}</blockquote><figcaption>{{ t.author.name | escape }} (@{{ t.author.handle | escape }}) · <a href="{{ t.url | escape }}"><time datetime="{{ t.created_at | date(format='%Y-%m-%d') }}">{{ t.created_at | date(format="%B %e, %Y") }}</time></a></figcaption></figure>
+{%- endcomponent tweet -%}

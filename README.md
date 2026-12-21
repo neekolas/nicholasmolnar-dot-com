@@ -30,9 +30,30 @@ Write the post below the metadata. Use a unique file name, such as `my-first-pos
 
 Edit `content/_index.md` for the home paragraph. Edit `zola.toml` for external links. Edit `templates/style.css` for the design. The shared template inlines this stylesheet in each page.
 
+## Embed a tweet
+
+Put this on its own line in a post, with a blank line before and after it:
+
+```text
+{{ <tweet url="https://x.com/nickmolnar/status/1234567890" /> }}
+```
+
+`id="1234567890"` works too. Then fetch the tweet once:
+
+```sh
+npm run tweets
+```
+
+This finds every tweet that posts use and downloads the missing ones from X's public embed endpoint. It needs no API key. Each tweet is saved as `data/tweets/<id>.json`. Its photos and video thumbnails are saved in `static/tweets/<id>/`. Commit both. Builds read only these files, so a page makes no request to X and loads no script. A video shows its thumbnail and links to the tweet.
+
+`npm run tweets -- <url or id>` fetches specific tweets and prints the line to paste. Add `--force` to fetch a stored tweet again. `npm run tweets -- --rebuild` rewrites the stored files from the saved API response, without the network, after a change to `scripts/tweets.mjs`. `npm run check` fails if a post uses a tweet that is not stored.
+
+If X deletes a tweet, the stored copy still renders. The JSON is plain, so you can also write one by hand. The tweet styles in `templates/tweet.css` are only added to pages that contain a tweet.
+
 ## Build and check
 
 ```sh
+npm test
 npm run check
 npm run build
 npm run preview

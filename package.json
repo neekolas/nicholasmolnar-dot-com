@@ -5,7 +5,9 @@
     "setup": "sh scripts/install-zola.sh",
     "dev": ".bin/zola serve --interface 127.0.0.1 --port 1111 --output-dir .dev --drafts",
     "build": ".bin/zola build",
-    "check": ".bin/zola check --skip-external-links",
+    "check": "node scripts/tweets.mjs --check && .bin/zola check --skip-external-links",
+    "test": "node --test scripts/tweets.test.mjs",
+    "tweets": "node scripts/tweets.mjs",
     "preview": "npm run build && wrangler dev --port 8787",
     "deploy": "npm run build && wrangler deploy"
   },
