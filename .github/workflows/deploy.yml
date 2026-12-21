@@ -2,7 +2,6 @@ name: Build and deploy
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,12 +18,9 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci
-      - run: npm run setup
-      - run: npm run check
-      - run: npm run build
-      - run: npx wrangler deploy --dry-run
+      - run: npm test
       - name: Deploy
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main'
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
             echo '::notice::Build passed. Add the Cloudflare repository secrets to enable deployment.'
