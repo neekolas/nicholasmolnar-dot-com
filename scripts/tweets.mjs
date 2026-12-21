@@ -70,6 +70,7 @@ async function fetchRaw(id) {
   url.searchParams.set('token', token(id));
   const res = await fetch(url, { headers: { accept: 'application/json' } });
   if (res.status === 404) throw new Error(`Tweet ${id} was not found. It may be deleted or private.`);
+  if (res.status === 403) throw new Error(`Tweet ${id}: X refused the request (HTTP 403). X blocks some networks, such as cloud servers; run this on your own computer.`);
   if (!res.ok) throw new Error(`Tweet ${id}: X returned HTTP ${res.status}.`);
   const data = await res.json();
   if (!data || !Object.keys(data).length) throw new Error(`Tweet ${id} was not found.`);

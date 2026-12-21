@@ -7,7 +7,7 @@
     "build": ".bin/zola build",
     "check": "node scripts/tweets.mjs --check && .bin/zola check --skip-external-links",
     "test": "sh scripts/validate.sh",
-    "tweets": "node scripts/tweets.mjs",
+    "tweets": "NODE_USE_ENV_PROXY=1 node --no-warnings=UNDICI-EHPA scripts/tweets.mjs",
     "preview": "npm run build && wrangler dev --port 8787",
     "deploy": "npm test && wrangler deploy"
   },
