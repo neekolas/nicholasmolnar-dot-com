@@ -1,0 +1,59 @@
+{
+  "id": "849952596362227714",
+  "url": "https://x.com/carterjwm/status/849952596362227714",
+  "created_at": "2017-04-06T11:51:04.000Z",
+  "author": {
+    "name": "Carter Wilkerson",
+    "handle": "carterjwm"
+  },
+  "reply_to": "Wendys",
+  "lines": [
+    [
+      {
+        "text": "I came to negotiate. Let's make it 180k and I'll never eat at any other fast food restaurants ever again."
+      }
+    ]
+  ],
+  "truncated": false,
+  "media": [],
+  "quote": null,
+  "fetched_at": "2026-12-22T22:06:35.747Z",
+  "source": "https://api.x.com/2/tweets",
+  "raw": {
+    "data": {
+      "author_id": "2568270758",
+      "created_at": "2017-04-06T11:51:04.000Z",
+      "edit_history_tweet_ids": [
+        "849952596362227714"
+      ],
+      "entities": {
+        "mentions": [
+          {
+            "end": 7,
+            "id": "59553554",
+            "start": 0,
+            "username": "Wendys"
+          }
+        ]
+      },
+      "id": "849952596362227714",
+      "in_reply_to_user_id": "59553554",
+      "text": "@Wendys I came to negotiate. Let's make it 180k and I'll never eat at any other fast food restaurants ever again."
+    },
+    "includes": {
+      "users": [
+        {
+          "id": "2568270758",
+          "name": "Carter Wilkerson",
+          "username": "carterjwm"
+        },
+        {
+          "id": "59553554",
+          "name": "Wendy’s",
+          "username": "Wendys"
+        }
+      ]
+    },
+    "fetched_at": "2026-12-22T22:06:35.747Z"
+  }
+}

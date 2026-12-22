@@ -1,0 +1,137 @@
+{
+  "id": "1546884521034977285",
+  "url": "https://x.com/astro_timpeake/status/1546884521034977285",
+  "created_at": "2022-07-12T15:49:44.000Z",
+  "author": {
+    "name": "Tim Peake",
+    "handle": "astro_timpeake"
+  },
+  "reply_to": null,
+  "lines": [
+    [
+      {
+        "text": "It’s hard to overstate what impact "
+      },
+      {
+        "text": "#JWST",
+        "href": "https://x.com/hashtag/JWST"
+      },
+      {
+        "text": " is going to have on science, astronomy & our understanding of the universe. Incredible images. Huge congratulations to the international team that has made this possible."
+      }
+    ]
+  ],
+  "truncated": false,
+  "media": [
+    {
+      "type": "photo",
+      "src": "/tweets/1546884521034977285/1.jpg",
+      "width": 985,
+      "height": 944,
+      "alt": ""
+    },
+    {
+      "type": "photo",
+      "src": "/tweets/1546884521034977285/2.jpg",
+      "width": 2048,
+      "height": 1186,
+      "alt": ""
+    },
+    {
+      "type": "photo",
+      "src": "/tweets/1546884521034977285/3.jpg",
+      "width": 2048,
+      "height": 951,
+      "alt": ""
+    }
+  ],
+  "quote": null,
+  "fetched_at": "2026-12-22T22:06:03.183Z",
+  "source": "https://api.x.com/2/tweets",
+  "raw": {
+    "data": {
+      "attachments": {
+        "media_keys": [
+          "3_1546884499648266242",
+          "3_1546884499681775617",
+          "3_1546884499690110981"
+        ]
+      },
+      "author_id": "552582271",
+      "created_at": "2022-07-12T15:49:44.000Z",
+      "edit_history_tweet_ids": [
+        "1546884521034977285"
+      ],
+      "entities": {
+        "hashtags": [
+          {
+            "end": 40,
+            "start": 35,
+            "tag": "JWST"
+          }
+        ],
+        "urls": [
+          {
+            "display_url": "pic.x.com/KEL6Im0DCK",
+            "end": 239,
+            "expanded_url": "https://x.com/astro_timpeake/status/1546884521034977285/photo/1",
+            "media_key": "3_1546884499648266242",
+            "start": 216,
+            "url": "https://t.co/KEL6Im0DCK"
+          },
+          {
+            "display_url": "pic.x.com/KEL6Im0DCK",
+            "end": 239,
+            "expanded_url": "https://x.com/astro_timpeake/status/1546884521034977285/photo/2",
+            "media_key": "3_1546884499681775617",
+            "start": 216,
+            "url": "https://t.co/KEL6Im0DCK"
+          },
+          {
+            "display_url": "pic.x.com/KEL6Im0DCK",
+            "end": 239,
+            "expanded_url": "https://x.com/astro_timpeake/status/1546884521034977285/photo/3",
+            "media_key": "3_1546884499690110981",
+            "start": 216,
+            "url": "https://t.co/KEL6Im0DCK"
+          }
+        ]
+      },
+      "id": "1546884521034977285",
+      "text": "It’s hard to overstate what impact #JWST is going to have on science, astronomy &amp; our understanding of the universe. Incredible images. Huge congratulations to the international team that has made this possible. https://t.co/KEL6Im0DCK"
+    },
+    "includes": {
+      "media": [
+        {
+          "height": 944,
+          "media_key": "3_1546884499648266242",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/FXejQbYXwAISvDn.jpg",
+          "width": 985
+        },
+        {
+          "height": 1186,
+          "media_key": "3_1546884499681775617",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/FXejQbgXEAEMReH.jpg",
+          "width": 2048
+        },
+        {
+          "height": 951,
+          "media_key": "3_1546884499690110981",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/FXejQbiWQAUoME0.jpg",
+          "width": 2048
+        }
+      ],
+      "users": [
+        {
+          "id": "552582271",
+          "name": "Tim Peake",
+          "username": "astro_timpeake"
+        }
+      ]
+    },
+    "fetched_at": "2026-12-22T22:06:03.183Z"
+  }
+}

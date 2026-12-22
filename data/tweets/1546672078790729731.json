@@ -1,0 +1,182 @@
+{
+  "id": "1546672078790729731",
+  "url": "https://x.com/AstroAnnimal/status/1546672078790729731",
+  "created_at": "2022-07-12T01:45:34.000Z",
+  "author": {
+    "name": "COL Anne McClain",
+    "handle": "AstroAnnimal"
+  },
+  "reply_to": null,
+  "lines": [
+    [
+      {
+        "text": "WHOA!"
+      }
+    ],
+    [],
+    [
+      {
+        "text": "Some days we take baby steps in exploration, some days we take leaps. This is a leap. An vivid, beautiful, fantastic leap."
+      }
+    ],
+    [],
+    [
+      {
+        "text": "Congrats to the "
+      },
+      {
+        "text": "@NASAWebb",
+        "href": "https://x.com/NASAWebb"
+      },
+      {
+        "text": " team. From construction start to the first photo was 18 years, full of innovation, perseverance and dreams. Nicely done!"
+      }
+    ]
+  ],
+  "truncated": false,
+  "media": [],
+  "quote": {
+    "id": "1546621080298835970",
+    "url": "https://x.com/NASAWebb/status/1546621080298835970",
+    "created_at": "2022-07-11T22:22:55.000Z",
+    "author": {
+      "name": "NASA Webb Telescope",
+      "handle": "NASAWebb"
+    },
+    "reply_to": null,
+    "lines": [
+      [
+        {
+          "text": "👀 Sneak a peek at the deepest & sharpest infrared image of the early universe ever taken — all in a day’s work for the Webb telescope. (Literally, capturing it took less than a day!) This is Webb’s first image released as we begin to "
+        },
+        {
+          "text": "#UnfoldTheUniverse",
+          "href": "https://x.com/hashtag/UnfoldTheUniverse"
+        },
+        {
+          "text": ": "
+        },
+        {
+          "text": "nasa.gov/webbfirstimage…",
+          "href": "http://nasa.gov/webbfirstimages/"
+        }
+      ]
+    ],
+    "truncated": false,
+    "media": [
+      {
+        "type": "photo",
+        "src": "/tweets/1546621080298835970/1.jpg",
+        "width": 1386,
+        "height": 1415,
+        "alt": "The background of space is black. Thousands of galaxies appear all across the view. Their shapes and colors vary. Some are various shades of orange, others are white. Most stars appear blue, and are sometimes as large as more distant galaxies that appear next to them. A very bright star is just above and left of center. It has eight bright blue, long diffraction spikes. Between 4 o’clock and 6 o’clock in its spikes are several very bright galaxies. A group of three are in the middle, and two are closer to 4 o’clock. These galaxies are part of the galaxy cluster SMACS 0723, and they are warping the appearances of galaxies seen around them. Long orange arcs appear at left and right toward the center."
+      }
+    ],
+    "quote": null
+  },
+  "fetched_at": "2026-12-22T22:06:02.782Z",
+  "source": "https://api.x.com/2/tweets",
+  "raw": {
+    "data": {
+      "author_id": "1533844754",
+      "created_at": "2022-07-12T01:45:34.000Z",
+      "edit_history_tweet_ids": [
+        "1546672078790729731"
+      ],
+      "entities": {
+        "mentions": [
+          {
+            "end": 156,
+            "id": "29472803",
+            "start": 147,
+            "username": "NASAWebb"
+          }
+        ],
+        "urls": [
+          {
+            "display_url": "x.com/NASAWebb/statu…",
+            "end": 301,
+            "expanded_url": "https://twitter.com/NASAWebb/status/1546621080298835970",
+            "start": 278,
+            "url": "https://t.co/VdTgWRibRO"
+          }
+        ]
+      },
+      "id": "1546672078790729731",
+      "referenced_tweets": [
+        {
+          "id": "1546621080298835970",
+          "type": "quoted"
+        }
+      ],
+      "text": "WHOA!\n\nSome days we take baby steps in exploration, some days we take leaps. This is a leap. An vivid, beautiful, fantastic leap.\n\nCongrats to the @NASAWebb team. From construction start to the first photo was 18 years, full of innovation, perseverance and dreams. Nicely done! https://t.co/VdTgWRibRO"
+    },
+    "includes": {
+      "media": [
+        {
+          "alt_text": "The background of space is black. Thousands of galaxies appear all across the view. Their shapes and colors vary. Some are various shades of orange, others are white. Most stars appear blue, and are sometimes as large as more distant galaxies that appear next to them. A very bright star is just above and left of center. It has eight bright blue, long diffraction spikes. Between 4 o’clock and 6 o’clock in its spikes are several very bright galaxies. A group of three are in the middle, and two are closer to 4 o’clock. These galaxies are part of the galaxy cluster SMACS 0723, and they are warping the appearances of galaxies seen around them. Long orange arcs appear at left and right toward the center.",
+          "height": 1415,
+          "media_key": "3_1546621073524916225",
+          "type": "photo",
+          "url": "https://pbs.twimg.com/media/FXazrAmWAAEP0Xe.jpg",
+          "width": 1386
+        }
+      ],
+      "tweets": [
+        {
+          "attachments": {
+            "media_keys": [
+              "3_1546621073524916225"
+            ]
+          },
+          "author_id": "29472803",
+          "created_at": "2022-07-11T22:22:55.000Z",
+          "edit_history_tweet_ids": [
+            "1546621080298835970"
+          ],
+          "entities": {
+            "hashtags": [
+              {
+                "end": 256,
+                "start": 238,
+                "tag": "UnfoldTheUniverse"
+              }
+            ],
+            "urls": [
+              {
+                "display_url": "nasa.gov/webbfirstimage…",
+                "end": 281,
+                "expanded_url": "http://nasa.gov/webbfirstimages/",
+                "start": 258,
+                "url": "https://t.co/tlougFWg8B"
+              },
+              {
+                "display_url": "pic.x.com/Y7ebmQwT7j",
+                "end": 305,
+                "expanded_url": "https://x.com/NASAWebb/status/1546621080298835970/photo/1",
+                "media_key": "3_1546621073524916225",
+                "start": 282,
+                "url": "https://t.co/Y7ebmQwT7j"
+              }
+            ]
+          },
+          "id": "1546621080298835970",
+          "text": "👀 Sneak a peek at the deepest &amp; sharpest infrared image of the early universe ever taken — all in a day’s work for the Webb telescope. (Literally, capturing it took less than a day!) This is Webb’s first image released as we begin to #UnfoldTheUniverse: https://t.co/tlougFWg8B https://t.co/Y7ebmQwT7j"
+        }
+      ],
+      "users": [
+        {
+          "id": "1533844754",
+          "name": "COL Anne McClain",
+          "username": "AstroAnnimal"
+        },
+        {
+          "id": "29472803",
+          "name": "NASA Webb Telescope",
+          "username": "NASAWebb"
+        }
+      ]
+    },
+    "fetched_at": "2026-12-22T22:06:02.782Z"
+  }
+}

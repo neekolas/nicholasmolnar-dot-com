@@ -1,0 +1,146 @@
+{
+  "id": "2122814338893332591",
+  "url": "https://x.com/SpaceX/status/2122814338893332591",
+  "created_at": "2026-11-17T22:09:13.000Z",
+  "author": {
+    "name": "SpaceX",
+    "handle": "SpaceX"
+  },
+  "reply_to": null,
+  "lines": [
+    [
+      {
+        "text": "The Starbase tower chopsticks catching their first Starship. This unique architecture was designed for full and rapid reusability, enabling repeat launches and landings from the same pad"
+      }
+    ]
+  ],
+  "truncated": false,
+  "media": [
+    {
+      "type": "video",
+      "src": "/tweets/2122814338893332591/1.jpg",
+      "width": 3840,
+      "height": 2160,
+      "alt": ""
+    },
+    {
+      "type": "video",
+      "src": "/tweets/2122814338893332591/2.jpg",
+      "width": 3840,
+      "height": 2160,
+      "alt": ""
+    },
+    {
+      "type": "video",
+      "src": "/tweets/2122814338893332591/3.jpg",
+      "width": 3840,
+      "height": 2160,
+      "alt": ""
+    },
+    {
+      "type": "video",
+      "src": "/tweets/2122814338893332591/4.jpg",
+      "width": 3840,
+      "height": 2160,
+      "alt": ""
+    }
+  ],
+  "quote": null,
+  "fetched_at": "2026-12-22T22:06:04.279Z",
+  "source": "https://api.x.com/2/tweets",
+  "raw": {
+    "data": {
+      "attachments": {
+        "media_keys": [
+          "13_2122813666642825216",
+          "13_2122813692609732608",
+          "13_2122813736155013120",
+          "13_2122813825518837762"
+        ]
+      },
+      "author_id": "34743251",
+      "created_at": "2026-11-17T22:09:13.000Z",
+      "edit_history_tweet_ids": [
+        "2122814338893332591"
+      ],
+      "entities": {
+        "urls": [
+          {
+            "display_url": "pic.x.com/hjfcnVpxLn",
+            "end": 210,
+            "expanded_url": "https://x.com/SpaceX/status/2122814338893332591/video/1",
+            "media_key": "13_2122813666642825216",
+            "start": 187,
+            "url": "https://t.co/hjfcnVpxLn"
+          },
+          {
+            "display_url": "pic.x.com/hjfcnVpxLn",
+            "end": 210,
+            "expanded_url": "https://x.com/SpaceX/status/2122814338893332591/video/2",
+            "media_key": "13_2122813692609732608",
+            "start": 187,
+            "url": "https://t.co/hjfcnVpxLn"
+          },
+          {
+            "display_url": "pic.x.com/hjfcnVpxLn",
+            "end": 210,
+            "expanded_url": "https://x.com/SpaceX/status/2122814338893332591/video/3",
+            "media_key": "13_2122813736155013120",
+            "start": 187,
+            "url": "https://t.co/hjfcnVpxLn"
+          },
+          {
+            "display_url": "pic.x.com/hjfcnVpxLn",
+            "end": 210,
+            "expanded_url": "https://x.com/SpaceX/status/2122814338893332591/video/4",
+            "media_key": "13_2122813825518837762",
+            "start": 187,
+            "url": "https://t.co/hjfcnVpxLn"
+          }
+        ]
+      },
+      "id": "2122814338893332591",
+      "text": "The Starbase tower chopsticks catching their first Starship. This unique architecture was designed for full and rapid reusability, enabling repeat launches and landings from the same pad https://t.co/hjfcnVpxLn"
+    },
+    "includes": {
+      "media": [
+        {
+          "height": 2160,
+          "media_key": "13_2122813666642825216",
+          "preview_image_url": "https://pbs.twimg.com/amplify_video_thumb/2122813666642825216/img/0xnS9d7S-MNoi-Gl.jpg",
+          "type": "video",
+          "width": 3840
+        },
+        {
+          "height": 2160,
+          "media_key": "13_2122813692609732608",
+          "preview_image_url": "https://pbs.twimg.com/amplify_video_thumb/2122813692609732608/img/Bk87Qig5CoEJ3P7u.jpg",
+          "type": "video",
+          "width": 3840
+        },
+        {
+          "height": 2160,
+          "media_key": "13_2122813736155013120",
+          "preview_image_url": "https://pbs.twimg.com/amplify_video_thumb/2122813736155013120/img/Ui3aE6jA9qSMZ1uw.jpg",
+          "type": "video",
+          "width": 3840
+        },
+        {
+          "height": 2160,
+          "media_key": "13_2122813825518837762",
+          "preview_image_url": "https://pbs.twimg.com/amplify_video_thumb/2122813825518837762/img/IDRCkdlQhLrQEjTm.jpg",
+          "type": "video",
+          "width": 3840
+        }
+      ],
+      "users": [
+        {
+          "id": "34743251",
+          "name": "SpaceX",
+          "username": "SpaceX"
+        }
+      ]
+    },
+    "fetched_at": "2026-12-22T22:06:04.279Z"
+  }
+}
