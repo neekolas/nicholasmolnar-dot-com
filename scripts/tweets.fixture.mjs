@@ -34,3 +34,35 @@ export const raw = {
   mediaDetails: [{ type: 'video', media_url_https: 'https://pbs.twimg.com/ext_tw_video_thumb/1/pu/img/VVV.jpg', sizes: { medium: { w: 1200, h: 675 } } }],
   quoted_tweet: quoted,
 };
+
+// The same kind of tweet as X API v2 returns it: a reply with a quote and photos.
+const apiText = '@someone Tom &amp; Jerry #Zola https://t.co/link https://t.co/quote https://t.co/pic';
+const apiAt = (needle) => { const [start, end] = at(apiText, needle); return { start, end }; };
+export const api = {
+  data: {
+    id: '333', author_id: 'u1', created_at: '2026-12-01T10:00:00.000Z', text: apiText,
+    in_reply_to_user_id: 'u2',
+    attachments: { media_keys: ['3_1', '7_2'] },
+    referenced_tweets: [{ type: 'replied_to', id: '300' }, { type: 'quoted', id: '444' }],
+    entities: {
+      mentions: [{ ...apiAt('@someone'), username: 'someone', id: 'u2' }],
+      hashtags: [{ ...apiAt('#Zola'), tag: 'Zola' }],
+      urls: [
+        { ...apiAt('https://t.co/link'), url: 'https://t.co/link', display_url: 'example.com/a', expanded_url: 'https://example.com/a' },
+        { ...apiAt('https://t.co/quote'), url: 'https://t.co/quote', display_url: 'x.com/old/status/444', expanded_url: 'https://x.com/old/status/444' },
+        { ...apiAt('https://t.co/pic'), url: 'https://t.co/pic', display_url: 'pic.x.com/abc', expanded_url: 'https://x.com/example/status/333/photo/1', media_key: '3_1' },
+      ],
+    },
+  },
+  includes: {
+    users: [{ id: 'u1', name: 'Example Person', username: 'example' }, { id: 'u2', name: 'Someone', username: 'someone' }, { id: 'u3', name: 'Old Me', username: 'oldme' }],
+    media: [
+      { media_key: '3_1', type: 'photo', url: 'https://pbs.twimg.com/media/AAA.jpg', width: 1200, height: 800, alt_text: 'A cat' },
+      { media_key: '7_2', type: 'video', preview_image_url: 'https://pbs.twimg.com/ext_tw_video_thumb/2/pu/img/BBB.jpg', width: 1280, height: 720 },
+    ],
+    tweets: [{
+      id: '444', author_id: 'u3', created_at: '2020-01-02T03:04:05.000Z', text: 'short',
+      note_tweet: { text: 'A long post that goes past 280 characters.', entities: {} },
+    }],
+  },
+};

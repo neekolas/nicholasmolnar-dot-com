@@ -12,9 +12,9 @@ import { fileURLToPath } from 'node:url';
 const site = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dir = mkdtempSync(join(tmpdir(), 'tweets-'));
 process.env.TWEETS_ROOT = dir;
-const { tweetId, idsInMarkdown, textLines, normalize, main } = await import('./tweets.mjs');
+const { tweetId, idsInMarkdown, textLines, normalize, fromApi, main } = await import('./tweets.mjs');
 
-import { raw } from './tweets.fixture.mjs';
+import { raw, api } from './tweets.fixture.mjs';
 
 test('reads ids and URLs', () => {
   assert.equal(tweetId('123'), '123');
@@ -44,24 +44,41 @@ test('normalizes media, replies and quotes', () => {
   assert.equal(t.quote.media[0].alt, 'A chart');
 });
 
+test('reads X API v2 responses', () => {
+  const t = normalize(fromApi(api));
+  assert.equal(t.url, 'https://x.com/example/status/333');
+  assert.equal(t.author.name, 'Example Person');
+  assert.equal(t.reply_to, 'someone');
+  assert.deepEqual(t.lines, [[{ text: 'Tom & Jerry ' }, { text: '#Zola', href: 'https://x.com/hashtag/Zola' }, { text: ' ' }, { text: 'example.com/a', href: 'https://example.com/a' }]]);
+  assert.deepEqual(t.media, [
+    { type: 'photo', src: '/tweets/333/1.jpg', width: 1200, height: 800, alt: 'A cat' },
+    { type: 'video', src: '/tweets/333/2.jpg', width: 1280, height: 720, alt: '' },
+  ]);
+  assert.equal(t.quote.author.handle, 'oldme');
+  assert.deepEqual(t.quote.lines, [[{ text: 'A long post that goes past 280 characters.' }]]);
+  assert.equal(t.quote.truncated, false);
+});
+
 test('fetches once, stores JSON and media, then skips', async () => {
   const calls = [];
-  globalThis.fetch = async (url) => {
+  process.env.X_BEARER_TOKEN = 'test';
+  globalThis.fetch = async (url, opts) => {
     calls.push(String(url));
+    if (new URL(url).host === 'api.x.com') assert.equal(opts.headers.authorization, 'Bearer test');
     const u = new URL(url);
-    if (u.host === 'cdn.syndication.twimg.com') return new Response(JSON.stringify(raw), { headers: { 'content-type': 'application/json' } });
+    if (u.host === 'api.x.com') return new Response(JSON.stringify(api), { headers: { 'content-type': 'application/json' } });
     return new Response(new Uint8Array([1, 2, 3]));
   };
   mkdirSync(join(dir, 'content'), { recursive: true });
-  writeFileSync(join(dir, 'content/post.md'), '+++\ntitle="x"\n+++\n{{ <tweet url="https://x.com/example/status/222" /> }}\n');
+  writeFileSync(join(dir, 'content/post.md'), '+++\ntitle="x"\n+++\n{{ <tweet url="https://x.com/example/status/333" /> }}\n');
   await main([]);
-  const saved = JSON.parse(readFileSync(join(dir, 'data/tweets/222.json'), 'utf8'));
+  const saved = JSON.parse(readFileSync(join(dir, 'data/tweets/333.json'), 'utf8'));
   assert.equal(saved.author.handle, 'example');
-  assert.equal(saved.raw.id_str, '222');
-  assert.ok(existsSync(join(dir, 'static/tweets/222/1.jpg')));
-  assert.ok(existsSync(join(dir, 'static/tweets/111/1.jpg')));
-  assert.match(calls[0], /id=222&lang=en&token=/);
-  assert.ok(calls.includes('https://pbs.twimg.com/media/QQQ?format=jpg&name=medium'));
+  assert.equal(saved.raw.data.id, '333');
+  assert.ok(existsSync(join(dir, 'static/tweets/333/1.jpg')));
+  assert.ok(existsSync(join(dir, 'static/tweets/333/2.jpg')));
+  assert.match(calls[0], /^https:\/\/api\.x\.com\/2\/tweets\/333\?/);
+  assert.ok(calls.includes('https://pbs.twimg.com/media/AAA?format=jpg&name=medium'));
   const n = calls.length;
   await main([]);
   assert.equal(calls.length, n, 'a stored tweet is not fetched again');

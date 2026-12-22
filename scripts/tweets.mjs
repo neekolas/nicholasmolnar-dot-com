@@ -18,7 +18,7 @@ const root = process.env.TWEETS_ROOT ?? join(dirname(fileURLToPath(import.meta.u
 const dataDir = join(root, 'data/tweets');
 const mediaDir = join(root, 'static/tweets');
 const contentDir = join(root, 'content');
-const SOURCE = 'https://cdn.syndication.twimg.com/tweet-result';
+const SOURCE = 'https://api.x.com/2/tweets';
 const TAG = /\{\{\s*<tweet\b([^>]*?)\/>\s*\}\}/g;
 
 export function tweetId(value) {
@@ -60,22 +60,84 @@ async function usedIds() {
 
 const exists = (p) => access(p).then(() => true, () => false);
 
-// The token that X's own embed widget sends with each request.
-const token = (id) => ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');
+// X API v2, billed per post read. Needs a bearer token from the X developer console.
+const FIELDS = {
+  'tweet.fields': 'created_at,author_id,entities,attachments,referenced_tweets,in_reply_to_user_id,note_tweet',
+  expansions: 'author_id,attachments.media_keys,referenced_tweets.id,referenced_tweets.id.author_id,referenced_tweets.id.attachments.media_keys,in_reply_to_user_id',
+  'media.fields': 'type,url,preview_image_url,width,height,alt_text',
+  'user.fields': 'name,username',
+};
 
 async function fetchRaw(id) {
-  const url = new URL(SOURCE);
-  url.searchParams.set('id', id);
-  url.searchParams.set('lang', 'en');
-  url.searchParams.set('token', token(id));
-  const res = await fetch(url, { headers: { accept: 'application/json' } });
-  if (res.status === 404) throw new Error(`Tweet ${id} was not found. It may be deleted or private.`);
-  if (res.status === 403) throw new Error(`Tweet ${id}: X refused the request (HTTP 403). X's syndication endpoint now turns away clients other than its own embed widget.`);
-  if (!res.ok) throw new Error(`Tweet ${id}: X returned HTTP ${res.status}.`);
-  const data = await res.json();
-  if (!data || !Object.keys(data).length) throw new Error(`Tweet ${id} was not found.`);
-  if (data.__typename === 'TweetTombstone') throw new Error(`Tweet ${id} is unavailable (deleted, private or age-restricted).`);
-  return data;
+  const key = process.env.X_BEARER_TOKEN;
+  if (!key) throw new Error('Set X_BEARER_TOKEN (in .env or your shell) to a bearer token from https://console.x.com.');
+  const url = new URL(`${SOURCE}/${id}`);
+  for (const [k, v] of Object.entries(FIELDS)) url.searchParams.set(k, v);
+  const res = await fetch(url, { headers: { authorization: `Bearer ${key}` } });
+  const body = await res.json().catch(() => ({}));
+  const why = body.detail ?? body.title ?? body.errors?.[0]?.detail ?? '';
+  if (res.status === 401 || res.status === 403) throw new Error(`Tweet ${id}: X rejected the token (HTTP ${res.status}). ${why}`.trim());
+  if (res.status === 402) throw new Error(`Tweet ${id}: the X developer account is out of credits (HTTP 402). ${why}`.trim());
+  if (res.status === 429) throw new Error(`Tweet ${id}: X rate limit reached (HTTP 429). Try again later.`);
+  if (!res.ok) throw new Error(`Tweet ${id}: X returned HTTP ${res.status}. ${why}`.trim());
+  if (!body.data) throw new Error(`Tweet ${id} is unavailable (deleted, private or protected). ${why}`.trim());
+  return body;
+}
+
+// Turn an X API v2 response into the shape normalize() reads.
+export function fromApi(body) {
+  const inc = body.includes ?? {};
+  const users = new Map((inc.users ?? []).map((u) => [u.id, u]));
+  const media = new Map((inc.media ?? []).map((m) => [m.media_key, m]));
+  const tweets = new Map((inc.tweets ?? []).map((t) => [t.id, t]));
+
+  const convert = (t, depth = 0) => {
+    const note = t.note_tweet;
+    const text = note?.text ?? t.text;
+    const e = (note ?? t).entities ?? {};
+    const user = users.get(t.author_id) ?? {};
+    const quotedRef = (t.referenced_tweets ?? []).find((r) => r.type === 'quoted');
+    const quoted = depth === 0 && quotedRef ? tweets.get(quotedRef.id) : null;
+    const quoteUrl = quotedRef ? new RegExp(`/status/${quotedRef.id}(?:\\D|$)`) : null;
+    const isMedia = (u) => u.media_key || (quoteUrl && quoteUrl.test(u.expanded_url ?? ''));
+    const ix = (x) => [x.start, x.end];
+    const mentions = (e.mentions ?? []).map((m) => ({ indices: ix(m), screen_name: m.username }));
+
+    // Hide the run of @mentions that X puts at the start of a reply.
+    let start = 0;
+    if (t.in_reply_to_user_id) {
+      const chars = Array.from(text);
+      for (const m of [...mentions].sort((a, b) => a.indices[0] - b.indices[0])) {
+        if (chars.slice(start, m.indices[0]).join('').trim()) break;
+        start = m.indices[1];
+      }
+      while (start < chars.length && /\s/.test(chars[start])) start++;
+    }
+
+    return {
+      id_str: t.id,
+      created_at: t.created_at,
+      text,
+      display_text_range: [start, Array.from(text).length],
+      user: { name: user.name ?? '', screen_name: user.username ?? '' },
+      in_reply_to_screen_name: t.in_reply_to_user_id ? users.get(t.in_reply_to_user_id)?.username ?? null : null,
+      entities: {
+        urls: (e.urls ?? []).filter((u) => !isMedia(u)).map((u) => ({ indices: ix(u), display_url: u.display_url, expanded_url: u.expanded_url })),
+        media: (e.urls ?? []).filter(isMedia).map((u) => ({ indices: ix(u) })),
+        user_mentions: mentions,
+        hashtags: (e.hashtags ?? []).map((h) => ({ indices: ix(h), text: h.tag })),
+        symbols: (e.cashtags ?? []).map((c) => ({ indices: ix(c), text: c.tag })),
+      },
+      mediaDetails: (t.attachments?.media_keys ?? []).map((k) => media.get(k)).filter(Boolean).map((m) => ({
+        type: m.type === 'photo' ? 'photo' : 'video',
+        media_url_https: m.type === 'photo' ? m.url : m.preview_image_url,
+        sizes: { medium: { w: m.width, h: m.height } },
+        ext_alt_text: m.alt_text,
+      })).filter((m) => m.media_url_https),
+      quoted_tweet: quoted ? convert(quoted, 1) : undefined,
+    };
+  };
+  return convert(body.data);
 }
 
 const decode = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
@@ -116,8 +178,11 @@ export function textLines(t) {
     });
   }
   const last = lines.at(-1);
-  if (last.length && !last.at(-1).href) last.at(-1).text = last.at(-1).text.trimEnd();
-  if (last.length && !last.at(-1).text) last.pop();
+  while (last.length && !last.at(-1).href) {
+    last.at(-1).text = last.at(-1).text.trimEnd();
+    if (last.at(-1).text) break;
+    last.pop();
+  }
   while (lines.length && !lines.at(-1).length) lines.pop();
   while (lines.length && !lines[0].length) lines.shift();
   return lines;
@@ -174,7 +239,7 @@ async function saveMedia(t) {
 }
 
 async function store(id, raw) {
-  const tweet = { ...normalize(raw), fetched_at: raw.fetched_at, source: SOURCE, raw };
+  const tweet = { ...normalize(raw.data ? fromApi(raw) : raw), fetched_at: raw.fetched_at, source: SOURCE, raw };
   await mkdir(dataDir, { recursive: true });
   await writeFile(join(dataDir, `${id}.json`), JSON.stringify(tweet, null, 2) + '\n');
   return tweet;
@@ -186,7 +251,7 @@ async function fetchOne(id, force) {
   const raw = await fetchRaw(id);
   raw.fetched_at = new Date().toISOString();
   if (force) await rm(join(mediaDir, id), { recursive: true, force: true });
-  await saveMedia(raw);
+  await saveMedia(fromApi(raw));
   const t = await store(id, raw);
   console.log(`Saved ${id} by @${t.author.handle}`);
   return true;

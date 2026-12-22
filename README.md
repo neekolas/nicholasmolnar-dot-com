@@ -44,7 +44,7 @@ Put this on its own line in a post, with a blank line before and after it:
 npm run tweets
 ```
 
-This finds every tweet that posts use and downloads the missing ones from X's public embed endpoint. It needs no API key. Each tweet is saved as `data/tweets/<id>.json`. Its photos and video thumbnails are saved in `static/tweets/<id>/`. Commit both. Builds read only these files, so a page makes no request to X and loads no script. A video shows its thumbnail and links to the tweet.
+This finds every tweet that posts use and downloads the missing ones from the X API, which bills about $0.005 per post read. It needs a bearer token from an app in the [X developer console](https://console.x.com): put `X_BEARER_TOKEN=...` in a `.env` file at the repo root (git ignores it). X's free embed endpoint stopped serving servers in December 2026. Each tweet is saved as `data/tweets/<id>.json`. Its photos and video thumbnails are saved in `static/tweets/<id>/`. Commit both. Builds read only these files, so a page makes no request to X and loads no script. A video shows its thumbnail and links to the tweet.
 
 `npm run tweets -- <url or id>` fetches specific tweets and prints the line to paste. Add `--force` to fetch a stored tweet again. `npm run tweets -- --rebuild` rewrites the stored files from the saved API response, without the network, after a change to `scripts/tweets.mjs`. `npm test` fails if a post uses a tweet that is not stored.
 

@@ -13,7 +13,7 @@ Personal site for Nick Molnar. Zola static site, served by Cloudflare Workers St
 - First run: `npm ci && npm run setup`. Setup installs the pinned Zola release into `.bin/` and verifies its checksum (Apple Silicon macOS and x86-64 Linux only).
 - `npm run dev`: local server at http://127.0.0.1:1111 with drafts and live reload.
 - `npm test`: the full validation in `scripts/validate.sh`. It runs `zola check`, builds `public/`, and fails on any browser JavaScript, external asset, CSS over 1 KB, home page over 3 KB, published draft, or failed `wrangler deploy --dry-run`.
-- `npm run tweets`: fetch tweets that posts embed with `{{ <tweet url="..." /> }}` into `data/tweets/<id>.json` and `static/tweets/<id>/`. Needs network access to X; builds never fetch. Commit the results.
+- `npm run tweets`: fetch tweets that posts embed with `{{ <tweet url="..." /> }}` into `data/tweets/<id>.json` and `static/tweets/<id>/`. Uses the paid X API v2 with `X_BEARER_TOKEN` from `.env`; builds never fetch. Commit the results.
 - `npm run preview`: the production build through Wrangler at http://localhost:8787.
 
 ## Rules
