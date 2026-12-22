@@ -32,7 +32,7 @@ These match `templates/style.css`. Change the stylesheet and this file together.
 - Long URLs and code blocks wrap or scroll inside their column. They never widen the page.
 - The home page shows the intro paragraph, then a single line of external links: GitHub, X, LinkedIn, Email.
 - A post shows a small home link, the title, the date, then the body.
-- An embedded tweet looks like a quotation: the same thin left rule as a blockquote, the text with its links, its photos from this site, then the author, handle and linked date in 12px below. A quoted tweet nests inside it. No avatars, counts, buttons or X branding. Its few rules live in `templates/tweet.css` and load only on pages with a tweet.
+- An embedded tweet sits in a thin square box (`1px solid #999`, 12px by 16px padding): the author, handle and linked date in 12px at the top, then the text with its links and its photos from this site. A quoted tweet nests inside it in its own box. No avatars, counts, buttons or X branding. Its few rules live in `templates/tweet.css` and load only on pages with a tweet.
 
 ## Keep it this way
 
